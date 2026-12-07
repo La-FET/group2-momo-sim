@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Hello, {{ g.account['name'] }}</h1>
+<p class="hint">Account number: {{ g.account['phone'] }}</p>
+<p>Available balance</p>
+<p class="balance" id="balance">{{ g.account['balance'] | fcfa }}</p>
+<p>Sent today: <span id="sent-today">{{ sent_today | fcfa }}</span>
+   · You can still send <span id="remaining-today">{{ remaining_today | fcfa }}</span> today.</p>
+<a href="{{ url_for('momo.deposit') }}"><button type="button">Deposit</button></a>
+<a href="{{ url_for('momo.transfer') }}"><button type="button">Send money</button></a>
+{% endblock %}

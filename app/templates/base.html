@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MoMo Sim{% endblock %} · MoMo Sim</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f5f7; margin: 0; color: #1d1d1f; }
+    header { background: #1f3a5f; color: #fff; padding: 12px 20px; display: flex;
+             justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    header a { color: #fff; margin-left: 14px; text-decoration: none; }
+    main { max-width: 640px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px #0002; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;
+            border: 1px solid #bbb; border-radius: 4px; font-size: 1rem; }
+    button { margin-top: 16px; padding: 10px 18px; background: #1f3a5f; color: #fff;
+             border: 0; border-radius: 4px; font-size: 1rem; cursor: pointer; }
+    button.secondary { background: #888; }
+    .flash { padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; }
+    .flash.error { background: #fde2e1; color: #8a1c13; }
+    .flash.success { background: #def7e5; color: #12562b; }
+    .hint { color: #666; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #ddd; font-size: 0.92rem; }
+    .amount-out { color: #8a1c13; } .amount-in { color: #12562b; }
+    .balance { font-size: 2rem; font-weight: 700; margin: 6px 0 14px; }
+    .banner { background: #fff4ce; padding: 6px 20px; font-size: 0.85rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="banner">Simulation only: no real money is moved.</div>
+  <header>
+    <strong>MoMo Sim</strong>
+    <nav>
+      {% if g.account %}
+        <a href="{{ url_for('momo.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('momo.deposit') }}">Deposit</a>
+        <a href="{{ url_for('momo.transfer') }}">Send money</a>
+        <a href="{{ url_for('momo.history') }}">History</a>
+        <a href="{{ url_for('momo.logout') }}">Log out</a>
+      {% else %}
+        <a href="{{ url_for('momo.login') }}">Log in</a>
+        <a href="{{ url_for('momo.register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}" role="alert">{{ message }}</div>
+    {% endfor %}
+    <div class="card">{% block content %}{% endblock %}</div>
+  </main>
+</body>
+</html>

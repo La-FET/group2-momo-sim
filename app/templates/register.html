@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+<form method="post" id="register-form">
+  <label for="name">Full name</label>
+  <input id="name" name="name" value="{{ form.get('name', '') }}" required>
+  <label for="phone">Phone number</label>
+  <input id="phone" name="phone" value="{{ form.get('phone', '') }}" placeholder="6XXXXXXXX" required>
+  <p class="hint">9 digits starting with 6. You may add +237.</p>
+  <label for="pin">PIN</label>
+  <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="4" required>
+  <p class="hint">Exactly 4 digits, not all the same.</p>
+  <label for="pin_confirm">Confirm PIN</label>
+  <input id="pin_confirm" name="pin_confirm" type="password" inputmode="numeric" maxlength="4" required>
+  <button type="submit">Register</button>
+</form>
+{% endblock %}

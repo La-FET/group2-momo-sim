@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<form method="post" id="login-form">
+  <label for="phone">Phone number</label>
+  <input id="phone" name="phone" value="{{ form.get('phone', '') }}" required>
+  <label for="pin">PIN</label>
+  <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="4" required>
+  <button type="submit">Log in</button>
+</form>
+<p class="hint">No account? <a href="{{ url_for('momo.register') }}">Register here</a>.</p>
+{% endblock %}

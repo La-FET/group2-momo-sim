@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Confirm transfer{% endblock %}
+{% block content %}
+<h1>Confirm transfer</h1>
+<p class="hint">Step 2 of 2: check the details, then enter your PIN.</p>
+<table id="quote">
+  <tr><th>Recipient</th><td>{{ quote.recipient_name }} ({{ quote.recipient_phone }})</td></tr>
+  <tr><th>Amount</th><td id="quote-amount">{{ quote.amount | fcfa }}</td></tr>
+  <tr><th>Fee</th><td id="quote-fee">{{ quote.fee | fcfa }}</td></tr>
+  <tr><th>Total to pay</th><td id="quote-total"><strong>{{ quote.total | fcfa }}</strong></td></tr>
+</table>
+<form method="post" id="confirm-form">
+  <label for="pin">PIN</label>
+  <input id="pin" name="pin" type="password" inputmode="numeric" maxlength="4" required>
+  <button type="submit">Confirm and send</button>
+</form>
+<form method="post" action="{{ url_for('momo.cancel_transfer') }}">
+  <button type="submit" class="secondary">Cancel</button>
+</form>
+{% endblock %}

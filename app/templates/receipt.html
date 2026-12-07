@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Transfer successful{% endblock %}
+{% block content %}
+<h1>Transfer successful</h1>
+<table id="receipt">
+  <tr><th>Reference</th><td id="reference">{{ receipt.reference }}</td></tr>
+  <tr><th>Sent to</th><td>{{ receipt.recipient_name }} ({{ receipt.recipient_phone }})</td></tr>
+  <tr><th>Amount</th><td>{{ receipt.amount | fcfa }}</td></tr>
+  <tr><th>Fee</th><td>{{ receipt.fee | fcfa }}</td></tr>
+  <tr><th>Total paid</th><td>{{ receipt.total | fcfa }}</td></tr>
+  <tr><th>New balance</th><td id="new-balance">{{ receipt.new_balance | fcfa }}</td></tr>
+</table>
+<a href="{{ url_for('momo.dashboard') }}"><button type="button">Back to dashboard</button></a>
+{% endblock %}

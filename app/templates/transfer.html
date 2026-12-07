@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Send money{% endblock %}
+{% block content %}
+<h1>Send money</h1>
+<p class="hint">Step 1 of 2: enter the recipient and amount.</p>
+<form method="post" id="transfer-form">
+  <label for="recipient">Recipient phone number</label>
+  <input id="recipient" name="recipient" value="{{ form.get('recipient', '') }}" required>
+  <label for="amount">Amount (FCFA)</label>
+  <input id="amount" name="amount" value="{{ form.get('amount', '') }}" inputmode="numeric" required>
+  <p class="hint">Between 100 and 500,000 FCFA per transfer. Daily limit 1,000,000 FCFA.</p>
+  <button type="submit">Continue</button>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Deposit{% endblock %}
+{% block content %}
+<h1>Deposit (cash in)</h1>
+<form method="post" id="deposit-form">
+  <label for="amount">Amount (FCFA)</label>
+  <input id="amount" name="amount" value="{{ form.get('amount', '') }}" inputmode="numeric" required>
+  <p class="hint">Between 100 and 500,000 FCFA.</p>
+  <button type="submit">Deposit</button>
+</form>
+{% endblock %}

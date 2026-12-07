@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<h1>Transaction history</h1>
+{% if items %}
+<table id="history">
+  <tr><th>Date (UTC)</th><th>Ref</th><th>Type</th><th>Other party</th><th>Fee</th><th>Change</th></tr>
+  {% for t in items %}
+  <tr>
+    <td>{{ t.date }}</td><td>{{ t.reference }}</td><td>{{ t.type }}</td><td>{{ t.counterparty }}</td>
+    <td>{{ t.fee | fcfa }}</td>
+    <td class="{{ 'amount-out' if t.change < 0 else 'amount-in' }}">
+      {{ '+' if t.change > 0 else '' }}{{ t.change | fcfa }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No transactions yet.</p>
+{% endif %}
+{% endblock %}
