@@ -24,7 +24,7 @@ MAX_DEPOSIT = 500_000
 # (upper limit of the band, inclusive; flat fee)
 FLAT_FEE_BANDS = [
     (1_000, 0),
-    (5_000, 50),
+    (4_999, 50),
     (25_000, 150),
 ]
 PERCENT_BAND_UPPER = 100_000
